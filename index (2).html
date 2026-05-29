@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SHAKARIM — Магазин премиум электроники</title>
+<link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============== LOADER ============== -->
+<div class="loader" id="loader">
+  <img src="assets/logo.jpeg" alt="SHAKARIM" class="loader-img">
+  <div class="loader-spinner"></div>
+</div>
+
+<!-- ============== TOP BAR ============== -->
+<div class="topbar">
+  <div class="container topbar-row">
+    <div class="topbar-left">
+      <a>О магазине</a>
+      <a>Доставка</a>
+      <a>Гарантия</a>
+      <a>Контакты</a>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-phone">📞 <strong>+7 (747) 487-78-64</strong></span>
+      <div class="city-picker">
+        <button id="cityBtn" class="city-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
+          <span id="cityCurrent">Семей</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="city-dropdown" id="cityDropdown"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== HEADER ============== -->
+<header class="header">
+  <div class="container header-row">
+    <div class="logo" onclick="navigateTo('home')">
+      <img src="assets/logo.jpeg" alt="SHAKARIM" class="logo-img">
+      <span class="logo-text">SHAKARIM</span>
+    </div>
+
+    <button class="catalog-btn" onclick="navigateTo('catalog')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Каталог
+    </button>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Поиск: iPhone, MacBook, Samsung..." autocomplete="off"/>
+      <button class="search-btn" onclick="searchSubmit()">Найти</button>
+      <div class="search-suggest" id="searchSuggest"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openOrders()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 7h14l-1 13H6L5 7zM9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Заказы</span>
+      </button>
+      <button class="icon-btn" onclick="openFavorites()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-9.5-9C.8 8.7 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 3.5 0 5.7 3.7 4 7-2.5 4.5-9.5 9-9.5 9z" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Избранное</span>
+        <span class="badge hidden" id="favBadge">0</span>
+      </button>
+      <button class="icon-btn" onclick="openCart()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l3 13h11l2-9H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="20" r="1.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="20" r="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Корзина</span>
+        <span class="badge hidden" id="cartBadge">0</span>
+      </button>
+      <button class="icon-btn" onclick="openProfile()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Профиль</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-menu">
+    <div class="container nav-row" id="navMenu"></div>
+  </nav>
+</header>
+
+<main class="container">
+
+<!-- ============== HOME ============== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-main">
+      <span class="hero-tag">✦ Новая коллекция 2026</span>
+      <h1>Технологии <span class="grad-text">будущего</span><br/>уже сегодня</h1>
+      <p>Премиум электроника от ведущих мировых брендов. Доставка по Казахстану и рассрочка 0-0-24.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="navigateTo('catalog')">Смотреть каталог →</button>
+        <button class="btn btn-ghost" onclick="scrollToId('promoSection')">Акции</button>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-card card-1" onclick="openCategory('iphone')">
+        <div><h3>iPhone 17 Pro</h3><p>Новинка уже в продаже</p></div>
+        <span class="arrow">→</span>
+      </div>
+      <div class="hero-card card-2" onclick="openCategory('headphones')">
+        <div><h3>AirPods Pro 3</h3><p>Скидки до 30%</p></div>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature"><span class="feature-icon">🚚</span><div><h4>Доставка по РК</h4><p>Бесплатно от 30 000 ₸</p></div></div>
+    <div class="feature"><span class="feature-icon">🛡️</span><div><h4>Гарантия 2 года</h4><p>Официальные поставки</p></div></div>
+    <div class="feature"><span class="feature-icon">💳</span><div><h4>Рассрочка 0-0-24</h4><p>Без переплат</p></div></div>
+    <div class="feature"><span class="feature-icon">⚡</span><div><h4>Поддержка 24/7</h4><p>Всегда на связи</p></div></div>
+  </section>
+
+  <!-- КАТЕГОРИИ -->
+  <section>
+    <div class="section-head">
+      <div><h2 class="section-title">Категории</h2><p class="section-sub">Выберите интересующий раздел</p></div>
+    </div>
+    <div class="categories-grid" id="categoriesGrid"></div>
+  </section>
+
+  <!-- ПОПУЛЯРНЫЕ -->
+  <section>
+    <div class="section-head">
+      <div><h2 class="section-title">Популярные товары</h2><p class="section-sub">Топ продаж этой недели</p></div>
+      <a class="section-link" onclick="navigateTo('catalog')">Все товары →</a>
+    </div>
+    <div class="products-grid" id="popularGrid"></div>
+  </section>
+
+  <!-- ПРОМО -->
+  <section id="promoSection">
+    <div class="promo">
+      <div>
+        <h2>Чёрная пятница уже здесь</h2>
+        <p>Скидки до 40% на смартфоны, ноутбуки и наушники.<br/>Только до конца месяца.</p>
+        <button class="btn btn-primary" onclick="navigateTo('catalog')">Перейти к акциям →</button>
+      </div>
+      <div class="promo-discount">−40%</div>
+    </div>
+  </section>
+
+  <!-- НОВИНКИ -->
+  <section>
+    <div class="section-head">
+      <div><h2 class="section-title">Новинки 2026</h2><p class="section-sub">Только что поступили</p></div>
+      <div class="slider-controls">
+        <button class="slider-btn" onclick="slideMove('newSlider', -1)">←</button>
+        <button class="slider-btn" onclick="slideMove('newSlider', 1)">→</button>
+      </div>
+    </div>
+    <div class="slider-track" id="newSlider"></div>
+  </section>
+
+  <!-- БРЕНДЫ -->
+  <section id="brandsSection">
+    <div class="section-head">
+      <div><h2 class="section-title">Бренды</h2><p class="section-sub">Только официальные поставки</p></div>
+    </div>
+    <div class="brands-grid" id="brandsGrid"></div>
+  </section>
+
+  <!-- РЕКОМЕНДУЕМ -->
+  <section>
+    <div class="section-head">
+      <div><h2 class="section-title">Рекомендуем</h2><p class="section-sub">Подобрано для вас</p></div>
+      <div class="slider-controls">
+        <button class="slider-btn" onclick="slideMove('recSlider', -1)">←</button>
+        <button class="slider-btn" onclick="slideMove('recSlider', 1)">→</button>
+      </div>
+    </div>
+    <div class="slider-track" id="recSlider"></div>
+  </section>
+
+</div>
+
+<!-- ============== CATALOG ============== -->
+<div class="page" id="page-catalog">
+  <div class="page-head">
+    <div class="breadcrumbs">
+      <a onclick="navigateTo('home')">Главная</a> <span>/</span> <a id="crumbCat">Каталог</a>
+    </div>
+    <h1 class="page-title" id="catalogTitle">Каталог товаров</h1>
+    <p class="page-meta" id="catalogMeta">Всего товаров: 0</p>
+  </div>
+  <div class="filters-bar" id="filtersBar"></div>
+  <div class="products-grid" id="catalogGrid"></div>
+</div>
+
+<!-- ============== PROFILE ============== -->
+<div class="page" id="page-profile">
+  <div class="page-head">
+    <div class="breadcrumbs"><a onclick="navigateTo('home')">Главная</a> <span>/</span> <a>Личный кабинет</a></div>
+    <h1 class="page-title">Личный кабинет</h1>
+  </div>
+  <div class="profile-layout">
+    <aside class="profile-sidebar">
+      <div class="profile-user">
+        <div class="profile-avatar" id="profAvatar">?</div>
+        <div class="profile-name" id="profName">Гость</div>
+        <div class="profile-email" id="profEmail">не авторизован</div>
+      </div>
+      <div class="profile-menu">
+        <div class="profile-menu-item active" data-tab="info" onclick="switchProfileTab('info')">👤 Профиль</div>
+        <div class="profile-menu-item" data-tab="orders" onclick="switchProfileTab('orders')">📦 История заказов</div>
+        <div class="profile-menu-item" data-tab="favs" onclick="switchProfileTab('favs')">♡ Избранное</div>
+        <div class="profile-menu-item" data-tab="settings" onclick="switchProfileTab('settings')">⚙ Настройки</div>
+        <div class="profile-menu-item profile-logout" onclick="logout()">→ Выйти</div>
+      </div>
+    </aside>
+    <div class="profile-content" id="profileContent"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="logo">
+          <img src="assets/logo.jpeg" alt="SHAKARIM" class="logo-img">
+          <span class="logo-text">SHAKARIM</span>
+        </div>
+        <p>Премиум электроника по доступным ценам. Официальные поставки, гарантия и быстрая доставка по всему Казахстану.</p>
+        <div class="socials">
+  <a class="social" href="https://instagram.com/zxcqwvx" target="_blank" title="Instagram">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+    </svg>
+  </a>
+
+  <a class="social" href="https://www.tiktok.com/@zxcqwvx" target="_blank" title="TikTok">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M16 4v3a4 4 0 0 0 4 4M12 4v12a4 4 0 1 1-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </a>
+
+  <a class="social" href="https://youtube.com/@zxcqwvx" target="_blank" title="YouTube">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m10 9 5 3-5 3V9z" fill="currentColor"/>
+    </svg>
+  </a>
+
+  <a class="social" href="https://t.me/zxcqwvx" target="_blank" title="Telegram">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="m22 3-9.5 17-3-7L2 11l20-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h5>Каталог</h5>
+        <ul id="footerCatalog"></ul>
+      </div>
+      <div class="footer-col">
+        <h5>Покупателям</h5>
+        <ul>
+          <li><a>Доставка и оплата</a></li>
+          <li><a>Гарантия</a></li>
+          <li><a>Возврат товара</a></li>
+          <li><a>Рассрочка 0-0-24</a></li>
+          <li><a>Бонусная программа</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Контакты</h5>
+        <ul>
+          <li>📍 г. Семей, ул. Шугаева 159/3</li>
+          <li>📞 +7 (747) 487-78-64</li>
+          <li>✉ info@shakarim.kz</li>
+          <li>🕐 Ежедневно: 09:00 — 22:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SHAKARIM. Все права защищены.</span>
+      <span>Создано с любовью к технологиям ✦</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============== OVERLAY + SIDEPANELS ============== -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<aside class="sidepanel" id="cartPanel">
+  <div class="sp-head">
+    <h3>Корзина</h3>
+    <button class="close-btn" onclick="closeAll()">✕</button>
+  </div>
+  <div class="sp-body" id="cartBody"></div>
+  <div class="sp-foot" id="cartFoot"></div>
+</aside>
+
+<aside class="sidepanel" id="favPanel">
+  <div class="sp-head">
+    <h3>Избранное</h3>
+    <button class="close-btn" onclick="closeAll()">✕</button>
+  </div>
+  <div class="sp-body" id="favBody"></div>
+</aside>
+
+<!-- ============== MODAL: AUTH ============== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="close-btn modal-close" onclick="closeModal('authModal')">✕</button>
+    <div class="modal-body">
+      <h2 class="modal-title" id="authTitle">Вход в аккаунт</h2>
+      <p class="modal-sub" id="authSub">Введите данные для входа</p>
+      <form onsubmit="submitAuth(event)">
+        <div class="form-group" id="nameField" style="display:none;">
+          <label>Имя</label>
+          <input class="form-input" id="authName" placeholder="Ваше имя"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input class="form-input" type="email" id="authEmail" placeholder="example@mail.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Пароль</label>
+          <input class="form-input" type="password" id="authPass" placeholder="Минимум 4 символа" minlength="4" required/>
+        </div>
+        <button class="form-submit" id="authSubmit" type="submit">Войти</button>
+        <p class="form-toggle" id="authToggle">Нет аккаунта? <a onclick="toggleAuthMode()">Зарегистрироваться</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============== MODAL: PRODUCT ============== -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal modal-large">
+    <button class="close-btn modal-close" onclick="closeModal('productModal')">✕</button>
+    <div class="product-modal-body" id="productModalBody"></div>
+  </div>
+</div>
+
+<!-- ============== MODAL: CHECKOUT ============== -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal modal-wide">
+    <button class="close-btn modal-close" onclick="closeModal('checkoutModal')">✕</button>
+    <div class="modal-body">
+      <h2 class="modal-title">Оформление заказа</h2>
+      <p class="modal-sub">Заполните данные для доставки</p>
+      <form onsubmit="submitOrder(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Имя</label><input class="form-input" id="orderName" required/></div>
+          <div class="form-group"><label>Телефон</label><input class="form-input" id="orderPhone" placeholder="+7" required/></div>
+        </div>
+        <div class="form-group">
+          <label>Город доставки</label>
+          <select class="form-input" id="orderCity"></select>
+        </div>
+        <div class="form-group"><label>Адрес</label><input class="form-input" id="orderAddr" placeholder="Улица, дом, квартира" required/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Доставка</label>
+            <select class="form-input" id="orderDelivery">
+              <option>Курьером (бесплатно)</option><option>Самовывоз</option><option>Почтой</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Оплата</label>
+            <select class="form-input" id="orderPayment">
+              <option>Картой онлайн</option><option>При получении</option><option>Рассрочка 0-0-24</option>
+            </select>
+          </div>
+        </div>
+        <div class="checkout-total">
+          <span>Итого к оплате:</span>
+          <span id="checkoutTotal" class="checkout-total-value">0 ₸</span>
+        </div>
+        <button class="form-submit" type="submit">Оформить заказ</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============== TOAST ============== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
